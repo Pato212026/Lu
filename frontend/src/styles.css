@@ -1,0 +1,199 @@
+/* ============================================================
+   Estilos del sistema de gestion freelance de Lucia
+   Identidad: limpia, profesional, con acento coral/indigo
+   (apropiado para una disenadora grafica)
+   ============================================================ */
+
+:root {
+  --tinta: #1a1726;          /* texto principal, casi negro azulado */
+  --tinta-suave: #6b6878;    /* texto secundario */
+  --fondo: #f7f6f3;          /* fondo general, hueso */
+  --superficie: #ffffff;     /* tarjetas */
+  --borde: #e8e6e0;          /* bordes sutiles */
+  --acento: #e0533d;         /* coral: acento de marca */
+  --acento-suave: #fbeae6;  /* coral claro para fondos */
+  --indigo: #4f46b5;         /* indigo: datos/graficos */
+  --indigo-suave: #ecebf7;
+  --verde: #1d9e75;          /* pagado / positivo */
+  --verde-suave: #e1f5ee;
+  --rojo: #c0392b;           /* deuda / pendiente */
+  --rojo-suave: #fbeaea;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--fondo);
+  color: var(--tinta);
+  line-height: 1.5;
+}
+
+.app { display: flex; min-height: 100vh; }
+
+/* ---- Barra lateral ---- */
+.sidebar {
+  width: 230px;
+  background: var(--tinta);
+  color: #fff;
+  padding: 28px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.sidebar .marca {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 28px;
+  letter-spacing: -0.5px;
+}
+.sidebar .marca span { color: var(--acento); }
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 9px;
+  color: #b8b6c2;
+  cursor: pointer;
+  font-size: 14.5px;
+  border: none;
+  background: none;
+  text-align: left;
+  width: 100%;
+  transition: all 0.15s;
+}
+.nav-item:hover { background: rgba(255,255,255,0.06); color: #fff; }
+.nav-item.activo { background: var(--acento); color: #fff; }
+
+/* ---- Contenido ---- */
+.contenido { flex: 1; padding: 32px 40px; max-width: 1100px; }
+.encabezado { margin-bottom: 26px; }
+.encabezado h1 { font-size: 25px; font-weight: 700; letter-spacing: -0.5px; }
+.encabezado p { color: var(--tinta-suave); font-size: 14.5px; margin-top: 3px; }
+
+/* ---- Tarjetas de metrica ---- */
+.grid-metricas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-bottom: 26px;
+}
+.metrica {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 20px;
+}
+.metrica .label { font-size: 13px; color: var(--tinta-suave); margin-bottom: 8px; }
+.metrica .valor { font-size: 28px; font-weight: 700; letter-spacing: -1px; }
+.metrica .valor.deuda { color: var(--rojo); }
+.metrica .valor small { font-size: 14px; color: var(--tinta-suave); font-weight: 400; }
+
+/* ---- Bloques / tarjetas grandes ---- */
+.bloque {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+.bloque h2 { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
+
+/* ---- Barras del ranking ---- */
+.barra-fila { margin-bottom: 13px; }
+.barra-top { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 5px; }
+.barra-top .monto { color: var(--tinta-suave); }
+.barra-pista { height: 9px; background: var(--fondo); border-radius: 99px; overflow: hidden; }
+.barra-llena { height: 100%; background: var(--indigo); border-radius: 99px; }
+.barra-llena.horas { background: var(--acento); }
+
+/* ---- Tablas ---- */
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th {
+  text-align: left;
+  color: var(--tinta-suave);
+  font-weight: 600;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--borde);
+}
+td { padding: 12px; border-bottom: 1px solid var(--borde); }
+tr:last-child td { border-bottom: none; }
+
+/* ---- Etiquetas de estado ---- */
+.tag { font-size: 12px; font-weight: 600; padding: 4px 11px; border-radius: 99px; display: inline-block; }
+.tag.pagado { background: var(--verde-suave); color: var(--verde); }
+.tag.pendiente { background: var(--rojo-suave); color: var(--rojo); }
+.tag.fijo { background: var(--indigo-suave); color: var(--indigo); }
+.tag.esporadico { background: var(--fondo); color: var(--tinta-suave); }
+.tag.proyecto { background: var(--acento-suave); color: var(--acento); }
+.tag.hora { background: var(--indigo-suave); color: var(--indigo); }
+.tag.suscripcion { background: var(--verde-suave); color: var(--verde); }
+
+/* ---- Botones ---- */
+.btn {
+  background: var(--acento);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.btn:hover { opacity: 0.9; }
+.btn.secundario { background: var(--fondo); color: var(--tinta); border: 1px solid var(--borde); }
+.btn.mini { padding: 6px 12px; font-size: 13px; }
+
+/* ---- Cronometro ---- */
+.cronometro {
+  text-align: center;
+  padding: 30px;
+}
+.crono-tiempo {
+  font-size: 56px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -2px;
+  margin: 14px 0;
+}
+.crono-monto { font-size: 20px; color: var(--verde); font-weight: 600; margin-bottom: 22px; }
+.crono-controles { display: flex; gap: 12px; justify-content: center; }
+select, input {
+  font-family: inherit;
+  font-size: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 9px;
+  background: var(--superficie);
+  color: var(--tinta);
+  width: 100%;
+}
+.campo { margin-bottom: 14px; text-align: left; }
+.campo label { display: block; font-size: 13px; color: var(--tinta-suave); margin-bottom: 6px; }
+
+.nota-info {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: var(--indigo-suave);
+  color: var(--indigo);
+  border-radius: 10px;
+  padding: 13px 16px;
+  font-size: 13.5px;
+}
+
+.cargando { padding: 60px; text-align: center; color: var(--tinta-suave); }
+
+@media (max-width: 720px) {
+  .app { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; position: relative; flex-direction: row; flex-wrap: wrap; }
+  .contenido { padding: 22px; }
+}
